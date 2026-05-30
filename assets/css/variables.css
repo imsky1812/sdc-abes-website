@@ -1,0 +1,75 @@
+/* ============================================================
+   variables.css — Design Tokens & CSS Custom Properties
+   SDC ABES Engineering College
+   ============================================================ */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg-primary:    #0a0a0f;
+  --bg-secondary:  #12121a;
+  --bg-card:       rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+
+  /* ── Accent Palette ── */
+  --accent-1: #6366f1;   /* indigo  */
+  --accent-2: #8b5cf6;   /* violet  */
+  --accent-3: #00d4ff;   /* cyan    */
+  --accent-4: #f43f5e;   /* rose    */
+  --accent-5: #22d3ee;   /* sky     */
+
+  /* ── Gradients ── */
+  --gradient-main:   linear-gradient(135deg, #6366f1, #8b5cf6);
+  --gradient-alt:    linear-gradient(135deg, #8b5cf6, #00d4ff);
+  --gradient-warm:   linear-gradient(135deg, #f43f5e, #8b5cf6);
+  --gradient-radial: radial-gradient(ellipse at center, rgba(99,102,241,0.15) 0%, transparent 70%);
+
+  /* ── Typography Colors ── */
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  /* ── Borders ── */
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(99, 102, 241, 0.4);
+  --border-glow:  rgba(99, 102, 241, 0.6);
+
+  /* ── Border Radius ── */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* ── Shadows ── */
+  --shadow-glow:   0 0 30px rgba(99, 102, 241, 0.25);
+  --shadow-glow-2: 0 0 50px rgba(139, 92, 246, 0.3);
+  --shadow-card:   0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-sm:     0 2px 8px  rgba(0, 0, 0, 0.3);
+  --shadow-lg:     0 8px 40px rgba(0, 0, 0, 0.5);
+
+  /* ── Transitions ── */
+  --transition:      all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ── */
+  --container-max:  1200px;
+  --section-padding: 100px 0;
+  --section-gap:    80px;
+
+  /* ── Glassmorphism ── */
+  --glass-bg:      rgba(255, 255, 255, 0.04);
+  --glass-border:  rgba(255, 255, 255, 0.08);
+  --glass-blur:    backdrop-filter: blur(10px);
+
+  /* ── Z-index Stack ── */
+  --z-base:    1;
+  --z-dropdown: 100;
+  --z-sticky:  1000;
+  --z-overlay: 2000;
+  --z-modal:   3000;
+
+  /* ── Navbar ── */
+  --navbar-height: 70px;
+}

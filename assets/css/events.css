@@ -1,0 +1,288 @@
+/* ============================================================
+   events.css — Timeline Section
+   SDC ABES Engineering College
+   ============================================================ */
+
+/* ── Events Section ── */
+.events {
+  background-color: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.events::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.06), transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Timeline Container ── */
+.timeline {
+  position: relative;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+/* ── Center Line ── */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--accent-1), var(--accent-2), transparent);
+  transform: translateX(-50%);
+}
+
+/* ── Timeline Item ── */
+.timeline__item {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0 40px;
+  align-items: start;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Even items mirror layout ── */
+.timeline__item--right .timeline__content {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.timeline__item--right .timeline__spacer {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* ── Timeline Center Node ── */
+.timeline__node {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  padding-top: 24px;
+}
+
+.timeline__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  border: 3px solid var(--bg-secondary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3), var(--shadow-glow);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.timeline__item:hover .timeline__dot {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.4), 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.timeline__dot--upcoming {
+  background: linear-gradient(135deg, var(--accent-3), var(--accent-2));
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.25), 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* ── Timeline Date ── */
+.timeline__date-badge {
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.timeline__date-badge--past {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--accent-1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.timeline__date-badge--upcoming {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--accent-3);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  animation: pulse-badge 2.5s ease-in-out infinite;
+}
+
+/* ── Event Card ── */
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+  background: var(--bg-card-hover);
+}
+
+/* ── Event card "tail" pointing to center ── */
+.event-card::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  width: 10px;
+  height: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transform: rotate(45deg);
+  transition: var(--transition);
+}
+
+.timeline__item--left .event-card::after {
+  right: -6px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.timeline__item--right .event-card::after {
+  left: -6px;
+  border-right: none;
+  border-top: none;
+}
+
+/* ── Event Card Header ── */
+.event-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.event-card__month {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.05em;
+}
+
+.event-card__status {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-card__status--past {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+}
+
+.event-card__status--upcoming {
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-3);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+
+/* ── Event Title ── */
+.event-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+/* ── Event Description ── */
+.event-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* ── Event Detail Chip ── */
+.event-card__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── Spacer columns ── */
+.timeline__spacer {
+  /* empty grid placeholder */
+}
+
+/* ── Left item: content is col 1, spacer is col 3 ── */
+.timeline__item--left .timeline__content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.timeline__item--left .timeline__spacer {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* ── Responsive: single column ── */
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 18px;
+  }
+
+  .timeline__item {
+    grid-template-columns: auto 1fr;
+    gap: 0 20px;
+  }
+
+  .timeline__node {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 28px;
+  }
+
+  .timeline__content {
+    grid-column: 2 !important;
+    grid-row: 1;
+  }
+
+  .timeline__spacer {
+    display: none;
+  }
+
+  .event-card::after {
+    left: -6px !important;
+    right: auto !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-left: 1px solid var(--border) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .timeline__date-badge {
+    writing-mode: horizontal-tb;
+    margin-top: 6px;
+    font-size: 0.55rem;
+  }
+}

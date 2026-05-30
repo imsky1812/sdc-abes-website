@@ -1,0 +1,163 @@
+/* ============================================================
+   techstack.css — Tech Badges / Horizontally Scrolling Row
+   SDC ABES Engineering College
+   ============================================================ */
+
+/* ── Tech Stack Section ── */
+.techstack {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+.techstack__inner {
+  position: relative;
+}
+
+/* ── Fade edges ── */
+.techstack__inner::before,
+.techstack__inner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.techstack__inner::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-primary), transparent);
+}
+
+.techstack__inner::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-primary), transparent);
+}
+
+/* ── Scroll Track ── */
+.techstack__track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 8px 0 8px 0;
+  cursor: grab;
+}
+
+.techstack__track:active {
+  cursor: grabbing;
+}
+
+.techstack__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Infinite marquee (duplicate row) ── */
+.techstack__marquee {
+  display: flex;
+  gap: 16px;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+  flex-shrink: 0;
+}
+
+.techstack__marquee:hover {
+  animation-play-state: paused;
+}
+
+.techstack__row {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+}
+
+/* ── Tech Badge ── */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  scroll-snap-align: start;
+  transition: var(--transition);
+  flex-shrink: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.tech-badge:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── Tech Icon ── */
+.tech-badge__icon {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Color Dot Variants ── */
+.tech-badge--react    .tech-badge__icon { color: #61dafb; }
+.tech-badge--next     .tech-badge__icon { color: #fff; }
+.tech-badge--node     .tech-badge__icon { color: #68a063; }
+.tech-badge--express  .tech-badge__icon { color: #868686; }
+.tech-badge--python   .tech-badge__icon { color: #3572A5; }
+.tech-badge--fastapi  .tech-badge__icon { color: #009688; }
+.tech-badge--mongo    .tech-badge__icon { color: #47a248; }
+.tech-badge--postgres .tech-badge__icon { color: #336791; }
+.tech-badge--docker   .tech-badge__icon { color: #2496ed; }
+.tech-badge--git      .tech-badge__icon { color: #f05032; }
+.tech-badge--figma    .tech-badge__icon { color: #f24e1e; }
+.tech-badge--tf       .tech-badge__icon { color: #ff6f00; }
+.tech-badge--flutter  .tech-badge__icon { color: #54c5f8; }
+.tech-badge--firebase .tech-badge__icon { color: #ffca28; }
+.tech-badge--redis    .tech-badge__icon { color: #dc382d; }
+.tech-badge--aws      .tech-badge__icon { color: #ff9900; }
+
+/* ── Section Heading ── */
+.techstack .section__header {
+  margin-bottom: 48px;
+}
+
+/* ── Second row (optional, reversed) ── */
+.techstack__row--reverse .techstack__marquee {
+  animation-direction: reverse;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .techstack {
+    padding: 56px 0;
+  }
+
+  .tech-badge {
+    padding: 10px 18px;
+    font-size: var(--text-xs);
+  }
+
+  .techstack__inner::before,
+  .techstack__inner::after {
+    width: 48px;
+  }
+}

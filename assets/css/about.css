@@ -1,0 +1,198 @@
+/* ============================================================
+   about.css — About Section + Stat Counters
+   SDC ABES Engineering College
+   ============================================================ */
+
+/* ── About Section ── */
+.about {
+  background-color: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(ellipse at top right, rgba(99, 102, 241, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Layout ── */
+.about__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Left Column ── */
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about__mission {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  border-left: 3px solid var(--accent-1);
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.about__body {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ── Right Column — Stats ── */
+.about__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ── Stat Card ── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-main);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+.stat-card:hover::before {
+  opacity: 0.04;
+}
+
+.stat-card--wide {
+  grid-column: span 2;
+}
+
+/* ── Counter Number ── */
+.stat-card__number {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.stat-card__number .stat-counter {
+  display: inline-block;
+}
+
+.stat-card__number .suffix {
+  font-size: 2rem;
+}
+
+/* ── Counter Label ── */
+.stat-card__label {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Stat Icon ── */
+.stat-card__icon {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Feature Pills ── */
+.about__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.about__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  font-size: var(--text-sm);
+  color: var(--accent-1);
+  font-weight: var(--fw-medium);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .about__layout {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card--wide {
+    grid-column: span 2;
+  }
+
+  .stat-card__number {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .about__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card--wide {
+    grid-column: span 1;
+  }
+}

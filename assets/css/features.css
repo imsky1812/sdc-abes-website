@@ -1,0 +1,209 @@
+/* ============================================================
+   features.css — "What We Do" 3-Column Feature Cards
+   SDC ABES Engineering College
+   ============================================================ */
+
+/* ── Features Section ── */
+.features {
+  position: relative;
+  overflow: hidden;
+}
+
+.features::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ── Features Grid ── */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── Feature Card ── */
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Glow on hover */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-main);
+  opacity: 0;
+  z-index: -1;
+  transition: var(--transition);
+}
+
+.feature-card:hover::before {
+  opacity: 0.15;
+}
+
+.feature-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+  background: var(--bg-card-hover);
+}
+
+/* Top accent line */
+.feature-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-main);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.feature-card:hover::after {
+  opacity: 1;
+}
+
+/* ── Icon Container ── */
+.feature-card__icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.feature-card:hover .feature-card__icon-wrap {
+  background: rgba(99, 102, 241, 0.2);
+  transform: scale(1.05) rotate(-3deg);
+}
+
+/* ── Card Content ── */
+.feature-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.feature-card__desc {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Feature Highlights ── */
+.feature-card__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.feature-card__highlight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.feature-card__highlight::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  flex-shrink: 0;
+}
+
+/* ── Arrow Link ── */
+.feature-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-1);
+  margin-top: auto;
+  transition: var(--transition);
+}
+
+.feature-card__link:hover {
+  gap: 12px;
+  color: var(--accent-2);
+}
+
+/* ── Color Variants ── */
+.feature-card--violet .feature-card__icon-wrap {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.feature-card--violet:hover .feature-card__icon-wrap {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.feature-card--cyan .feature-card__icon-wrap {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.feature-card--cyan:hover .feature-card__icon-wrap {
+  background: rgba(0, 212, 255, 0.15);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features__grid .feature-card:last-child {
+    grid-column: span 2;
+    max-width: 500px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features__grid .feature-card:last-child {
+    grid-column: span 1;
+    max-width: none;
+  }
+
+  .feature-card {
+    padding: 28px 24px;
+  }
+}
