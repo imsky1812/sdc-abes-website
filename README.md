@@ -161,6 +161,6 @@ Pull requests are welcome! To contribute:
 
 <div align="center">
 
-Made with ❤️ by **SDC ABES** · [ABES Engineering College](https://www.abes.ac.in), Ghaziabad
+Made with ❤️ by **Sarvesh Kumar Yadav** · [ABES Engineering College](https://www.abes.ac.in), Ghaziabad
 
 </div>
